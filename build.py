@@ -124,7 +124,10 @@ def load_papers(status):
                 e["replication"] = f"papers/{rep.name}"
                 e["_rep_src"] = rep
             papers.append(e)
-    papers.sort(key=lambda p: (-int(re.sub(r"\D", "", p.get("year", "0")) or 0), p.get("title", "")))
+    # Newest first: by year, then by the optional `date` field (YYYY-MM or YYYY-MM-DD,
+    # undated papers after dated ones), then by title.
+    papers.sort(key=lambda p: p.get("title", ""))
+    papers.sort(key=lambda p: (int(re.sub(r"\D", "", p.get("year", "0")) or 0), p.get("date", "")), reverse=True)
     return papers
 
 

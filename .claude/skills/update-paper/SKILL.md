@@ -17,6 +17,7 @@ Papers live in `papers/published/` and `papers/working/` as `<slug>.bib` with `<
   1. Get the published BibTeX: `python3 .claude/skills/add-paper/scripts/doi2bib.py <doi>`.
   2. Write `papers/published/<new-slug>.bib` with the new year and venue. Carry over `topics`, `replication`, `code`, `data`, and set `preprint` to the old preprint link (the old `url`).
   3. Move the PDF (prefer the published or accepted version if the user sends one) and any replication zip to the new slug, then delete the old working `.bib`.
+- **Order within a year**: papers sort newest first by `year`, then by the optional `date = {YYYY-MM}` (or `YYYY-MM-DD`) field, then by title. Set `date` to the publication month on anything newly published (this month if unknown) so it appears at the top of its year.
 - **Add or fix a link**: set `replication` (data and code package), `code` (a software repo), `data`, or `preprint`. The site orders them PDF › Replication › Code › Data › Preprint.
 - **Swap the PDF**: replace `<slug>.pdf`; compress if over 6 MB (see add-paper step 8).
 - **Research areas**: edit `topics = {key, key}` using keys from `content/topics.json`.

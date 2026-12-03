@@ -37,6 +37,7 @@ To change a paper that is already on the site (now published, new link, new PDF)
 
 7. **Write the entry.** Slug `<firstauthorlastname>-<year>-<firstsignificanttitleword>`, lowercase ASCII (e.g. `barrie-2024-prompt`). One entry whose key is the slug. Fields, where known:
    `title, topics, author ("Last, First and Last, First"), year, journal | booktitle, volume, number, pages, doi, url, note, preprint, replication, code, data`.
+   - For a published paper add `date = {YYYY-MM}`, the publication month (this month if unknown): within a year the site lists dated papers newest first, above undated ones.
    - `topics = {key, key}` from `content/topics.json`; only add a new area if the user agrees.
    - The title links to `doi`, else `url`, else the PDF. For working papers set `url` to the preprint page and put the status in `note` (e.g. `Under review`).
 
